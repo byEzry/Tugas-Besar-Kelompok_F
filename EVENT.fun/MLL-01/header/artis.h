@@ -13,10 +13,10 @@ struct Artis{
 };
 
 typedef Artis infotype_artis;         // variabel alias untuk infor
-typedef  struct ELmArtis *adrArtis;   // variabel alias untuk pointer
+typedef  struct ElmArtis *adrArtis;   // variabel alias untuk pointer
 
 // kerangka dari elemen list
-struct ELmArtis
+struct ElmArtis
 {
     infotype_artis info;
     adrArtis next;
@@ -32,7 +32,7 @@ bool isEmptyArtis(ListArtis LA);
 void createListArtis(ListArtis &LA);
 adrArtis alokasiArtis(infotype_artis x);
 void dealokasiArtis(adrArtis &P);
-adrArtis findArtis(listArtis LA, string idArtis);
+adrArtis findArtis(ListArtis LA, string idArtis);
 void insertFirstArtis(ListArtis &LA, adrArtis P);
 void insertAfterArtis(ListArtis &LA, adrArtis prec, adrArtis P);
 void insertLastArtis(ListArtis &LA, adrArtis P);

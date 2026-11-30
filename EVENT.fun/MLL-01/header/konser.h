@@ -14,13 +14,14 @@ struct konser{
    int kapasitas;
 };
 
-typedef struct konser infotype;
+typedef struct konser infotype_konser;
 typedef  struct elmlistKonser *adrKonser;
 
 struct elmlistKonser{
-    infotype info;
-    adrKonser next;
+    infotype_konser info;
+    ListPenampilan penampilan;
     adrKonser prev;
+    adrKonser next;
 };
 
 struct ListKonser{
@@ -30,15 +31,15 @@ struct ListKonser{
 
 bool isemptyKonser(ListKonser LK);
 void createListKonser(ListKonser &LK);
-adrKonser alokasiKonser(infotype x);
+adrKonser alokasiKonser(infotype_konser x);
 void dealokasiKonser(adrKonser &p);
 adrKonser findKonserById(ListKonser LK, string idKonser);
-void insetrtfirst(ListKonser &LK, adrKonser p);
+void inserttfirst(ListKonser &LK, adrKonser p);
 void insertlast(ListKonser &LK, adrKonser p);
-void inserafter(ListKonser &LK, adrKonser p, adrKonser prec);
+void insertafter(ListKonser &LK, adrKonser p, adrKonser prec);
 void deletefirst(ListKonser &LK, adrKonser &p);
 void deletelast(ListKonser &LK, adrKonser &p);
-void deleteafter(ListKonser &LK, adrKonser &p, adrKonser prec);)
+void deleteafter(ListKonser &LK, adrKonser &p, adrKonser prec);
 void printInfoKonser(ListKonser LK);
 bool isArtisReferenced(ListKonser LK, adrArtis pArtis);
 void createDataKonser(ListKonser &LK, ListArtis &LA);

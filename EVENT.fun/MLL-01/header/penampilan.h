@@ -11,11 +11,12 @@ struct penampilan{
     float honor;
 };
 
-typedef struct penampilan infotype ; 
-typedef struct elmlistPenampilan *adrPenampilan; 
+typedef struct penampilan infotype_penampilan ; 
+typedef struct elmPenampilan *adrPenampilan; 
 
-struct elmlistPenampilan{
-    infotype info;
+struct elmPenampilan{
+    infotype_penampilan info;
+    adrArtis artis;
     adrPenampilan next;
     adrPenampilan prev;
 };
@@ -27,7 +28,7 @@ struct ListPenampilan{
 
 bool isEmptyPenampilan(ListPenampilan LP);
 void createListPenampilan(ListPenampilan &LP);
-adrPenampilan alokasiPenampilan(infotype x);
+adrPenampilan alokasiPenampilan(infotype_penampilan x);
 void dealokasiPenampilan(adrPenampilan &p);
 adrPenampilan findPenampilanByUrutan(ListPenampilan LP, int urutanTampil);
 void insertfirst(ListPenampilan &LP, adrPenampilan p);

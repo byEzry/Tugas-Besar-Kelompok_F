@@ -1,114 +1,110 @@
 #include "dummy.h"
 
-namespace
-{
-    void appendKRS(ListMahasiswa &LM, ListMatakuliah &LMK, const string &nim, const string &kodeMK, const string &id, int semester, int tahunAkademik, const string &kelas)
-    /* I.S. mahasiswa dengan NIM dan mata kuliah dengan kode MK tersedia
-       F.S. elemen KRS baru ditambahkan ke daftar KRS mahasiswa dan terhubung ke mata kuliah */
-    {
-        addressM parent = findElm(LM, nim);
-        addressMK child = findElm(LMK, kodeMK);
-        infotypeK info = {id, kelas, "Aktif", semester, tahunAkademik};
-        addressK node = createElemen(info, child);
-        insertLast(parent->LK, node);
-    }
-
-    NilaiAkademik makeNilai(int id, const string &nim, const string &kodeMK, int tugas, int kuis, int uts, int uas)
-    /* I.S. identitas nilai dan seluruh komponen nilai terdefinisi
-       F.S. mengembalikan data nilai akademik dengan nilai akhir dan grade hasil perhitungan */
-    {
-        NilaiAkademik info;
-        info.idNilai = id;
-        info.nim = nim;
-        info.kodeMK = kodeMK;
-        info.semester = 7;
-        info.tahunAkademik = 2026;
-        info.nilaiTugas = tugas;
-        info.nilaiKuis = kuis;
-        info.nilaiUTS = uts;
-        info.nilaiUAS = uas;
-        hitungNilaiAkhir(info);
-        return info;
+void appendPenampilan(ListKonser &LK, ListArtis &LA, string idKonser, string idArtis, int urutanTampil, float honor) {
+    adrKonser parent = findKonserById(LK, idKonser);
+    adrArtis child = findArtis(LA, idArtis);
+    if (parent != nullptr && child != nullptr) {
+        infotype_penampilan info = {urutanTampil, honor};
+        adrPenampilan node = alokasiPenampilan(info);
+        node->artis = child;
+        insertlast(parent->penampilan, node);
     }
 }
 
-void dummyMahasiswa(ListMahasiswa &LM)
-/* I.S. LM terdefinisi dan kosong
-   F.S. LM berisi 5 mahasiswa dengan relasi DLL */
-{
-    const infotypeM data[] = {
-        {"Andi Saputra", "231001", "Informatika", 2023},
-        {"Budi Santoso", "231002", "Informatika", 2023},
-        {"Citra Lestari", "231003", "Sistem Informasi", 2023},
-        {"Dinda Putri", "231004", "Informatika", 2023},
-        {"Eko Pratama", "231005", "Sistem Informasi", 2023}
+PenjualanTiket makePenjualan(string namaPembeli, string idKonser, int jumlahTiket, int hargaSatuan, string statusPembayaran) {
+    PenjualanTiket info;
+    info.namaPembeli = namaPembeli;
+    info.idKonser = idKonser;
+    info.jumlahTiket = jumlahTiket;
+    info.totalHarga = jumlahTiket * hargaSatuan;
+    info.statusPembayaran = statusPembayaran;
+    return info;
+}
+
+void dummyKonser(ListKonser &LK) {
+    infotype_konser data[8] = {
+        {"K001", "Soundfest Jakarta", "12-08-2026", 250000, 500},
+        {"K002", "Bandung Indie Night", "20-08-2026", 150000, 300},
+        {"K003", "Jazz Tepi Pantai", "05-09-2026", 350000, 250},
+        {"K004", "Rock Nusantara", "18-09-2026", 200000, 400},
+        {"K005", "Acoustic Sunset", "02-10-2026", 120000, 200},
+        {"K006", "Surabaya Music Wave", "15-10-2026", 275000, 600},
+        {"K007", "Yogya Rhythm Fest", "28-10-2026", 180000, 350},
+        {"K008", "Bali Summer Beats", "10-11-2026", 400000, 450}
     };
-
-    for (unsigned int i = 0; i < sizeof(data) / sizeof(data[0]); ++i) {
-        addressM node = createElemen(data[i]);
-        insertLast(LM, node);
+    for (int i = 0; i < 8; i++) {
+        adrKonser node = alokasiKonser(data[i]);
+        insertlast(LK, node);
     }
 }
 
-void dummyMatakuliah(ListMatakuliah &LMK)
-/* I.S. LMK terdefinisi dan kosong
-   F.S. LMK berisi 5 mata kuliah dalam SLL */
-{
-    const infotypeMK data[] = {
-        {"Algoritma dan Pemrograman", "IF101", 3, 1},
-        {"Struktur Data", "IF102", 3, 2},
-        {"Basis Data", "IF103", 3, 3},
-        {"Pemrograman Berorientasi Objek", "IF104", 3, 3},
-        {"Jaringan Komputer", "IF105", 3, 4}
+void dummyArtis(ListArtis &LA) {
+    infotype_artis data[8] = {
+        {"A001", "Tulus", "Pop", "Bukittinggi"},
+        {"A002", "Sheila on 7", "Pop Rock", "Yogyakarta"},
+        {"A003", "Raisa", "R&B / Pop", "Jakarta"},
+        {"A004", "Noah", "Alternative Rock", "Bandung"},
+        {"A005", "Maliq & D'Essentials", "Jazz / Soul", "Jakarta"},
+        {"A006", "Fourtwnty", "Indie Folk", "Jakarta"},
+        {"A007", ".Feast", "Rock / Indie", "Jakarta"},
+        {"A008", "Hindia", "Indie Pop", "Jakarta"}
     };
-
-    for (unsigned int i = 0; i < sizeof(data) / sizeof(data[0]); ++i) {
-        addressMK node = createElemen(data[i]);
-        insertLast(LMK, node);
+    for (int i = 0; i < 8; i++) {
+        adrArtis node = alokasiArtis(data[i]);
+        insertLastArtis(LA, node);
     }
 }
 
-void dummyKRS(ListMahasiswa &LM, ListMatakuliah &LMK)
-/* I.S. LM berisi 5 mahasiswa dan LMK berisi 5 mata kuliah
-   F.S. KRS mahasiswa terhubung ke mata kuliah; total 10 relasi */
-{
-    addressM parent = LM.first;
-    while (parent != NULL) {
-        CreateList(parent->LK);
+void dummyPenampilan(ListKonser &LK, ListArtis &LA) {
+    adrKonser parent = LK.first;
+    while (parent != nullptr) {
+        createListPenampilan(parent->penampilan);
         parent = parent->next;
     }
 
-    appendKRS(LM, LMK, "231001", "IF101", "KRS001", 7, 2026, "A");
-    appendKRS(LM, LMK, "231001", "IF103", "KRS002", 7, 2026, "A");
-    appendKRS(LM, LMK, "231002", "IF102", "KRS003", 7, 2026, "B");
-    appendKRS(LM, LMK, "231002", "IF103", "KRS004", 7, 2026, "B");
-    appendKRS(LM, LMK, "231003", "IF101", "KRS005", 7, 2026, "A");
-    appendKRS(LM, LMK, "231003", "IF104", "KRS006", 7, 2026, "A");
-    appendKRS(LM, LMK, "231004", "IF105", "KRS007", 7, 2026, "C");
-    appendKRS(LM, LMK, "231005", "IF102", "KRS008", 7, 2026, "B");
-    appendKRS(LM, LMK, "231004", "IF101", "KRS009", 7, 2026, "C");
-    appendKRS(LM, LMK, "231005", "IF103", "KRS010", 7, 2026, "B");
+    appendPenampilan(LK, LA, "K001", "A001", 1, 80000000);
+    appendPenampilan(LK, LA, "K001", "A002", 2, 120000000);
+    appendPenampilan(LK, LA, "K001", "A003", 3, 95000000);
+    appendPenampilan(LK, LA, "K002", "A006", 1, 60000000);
+    appendPenampilan(LK, LA, "K002", "A002", 2, 100000000);
+    appendPenampilan(LK, LA, "K002", "A004", 3, 110000000);
+    appendPenampilan(LK, LA, "K003", "A005", 1, 85000000);
+    appendPenampilan(LK, LA, "K003", "A001", 2, 90000000);
+    appendPenampilan(LK, LA, "K004", "A007", 1, 70000000);
+    appendPenampilan(LK, LA, "K004", "A004", 2, 115000000);
+    appendPenampilan(LK, LA, "K004", "A002", 3, 105000000);
+    appendPenampilan(LK, LA, "K005", "A003", 1, 75000000);
+    appendPenampilan(LK, LA, "K005", "A006", 2, 65000000);
+    appendPenampilan(LK, LA, "K006", "A004", 1, 120000000);
+    appendPenampilan(LK, LA, "K006", "A008", 2, 85000000);
+    appendPenampilan(LK, LA, "K007", "A002", 1, 130000000);
+    appendPenampilan(LK, LA, "K007", "A008", 2, 80000000);
+    appendPenampilan(LK, LA, "K008", "A005", 1, 95000000);
+    appendPenampilan(LK, LA, "K008", "A003", 2, 100000000);
 }
 
-void dummyNilai(BST &T)
-/* I.S. T terdefinisi dan kosong
-   F.S. T berisi 10 data nilai akademik */
-{
-    const NilaiAkademik data[] = {
-        makeNilai(50, "231001", "IF101", 85, 80, 82, 88),
-        makeNilai(30, "231001", "IF103", 80, 75, 78, 82),
-        makeNilai(70, "231002", "IF102", 90, 85, 88, 92),
-        makeNilai(20, "231002", "IF103", 75, 78, 72, 80),
-        makeNilai(40, "231003", "IF101", 88, 90, 85, 87),
-        makeNilai(60, "231003", "IF104", 82, 80, 84, 86),
-        makeNilai(80, "231004", "IF105", 70, 75, 72, 78),
-        makeNilai(35, "231005", "IF102", 85, 82, 80, 84),
-        makeNilai(85, "231004", "IF101", 90, 88, 92, 94),
-        makeNilai(90, "231005", "IF103", 68, 70, 72, 74)
-    };
+// void dummyPenjualan(BST &T) {
+//     PenjualanTiket data[16] = {
+//         makePenjualan("Andi Saputra", "K001", 5, 250000, "Lunas"),
+//         makePenjualan("Budi Santoso", "K002", 2, 150000, "Lunas"),
+//         makePenjualan("Citra Lestari", "K001", 8, 250000, "Lunas"),
+//         makePenjualan("Dinda Putri", "K005", 1, 120000, "Pending"),
+//         makePenjualan("Eko Pratama", "K003", 4, 350000, "Lunas"),
+//         makePenjualan("Andi Saputra", "K004", 6, 200000, "Lunas"),
+//         makePenjualan("Fajar Nugroho", "K003", 10, 350000, "Lunas"),
+//         makePenjualan("Gita Permata", "K002", 3, 150000, "Pending"),
+//         makePenjualan("Budi Santoso", "K004", 7, 200000, "Lunas"),
+//         makePenjualan("Hana Wijaya", "K001", 9, 250000, "Lunas"),
+//         makePenjualan("Irfan Hakim", "K006", 12, 275000, "Lunas"),
+//         makePenjualan("Jessica Mila", "K007", 3, 180000, "Lunas"),
+//         makePenjualan("Kevin Sanjaya", "K008", 6, 400000, "Pending"),
+//         makePenjualan("Lestari Ayu", "K006", 2, 275000, "Lunas"),
+//         makePenjualan("Muhammad Rizky", "K008", 15, 400000, "Lunas"),
+//         makePenjualan("Nadia Safira", "K007", 4, 180000, "Lunas")
+//     };
+//     for (int i = 0; i < 16; i++) {
+//         adrTiket node = alokasiTiket(data[i]);
+//         insertBST(T, node);
+//     }
+// }
 
-    for (unsigned int i = 0; i < sizeof(data) / sizeof(data[0]); ++i) {
-        addressN node = createElemen(data[i]);
-        insertNode(T, node);
-    }
-}

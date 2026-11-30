@@ -14,18 +14,18 @@ struct PenjualanTiket
     string statusPembayaran;
 };
 
-typedef PenjualanTiket infotype_tiket; // variabel alias untuk infor
-typedef  struct nodeTiket *adrTiket;   // variabel alias untuk pointer
+typedef PenjualanTiket infotype_tiket; // variabel alias untuk info
+typedef struct nodeTiket *adrTiket;    // variabel alias untuk pointer
 
-// kerangka dari elemen node
-struct nodeNilai
+
+struct nodeTiket
 {
     infotype_tiket info;
     adrTiket left;
     adrTiket right;
 };
 
-// kerangka dari BST
+
 struct BST
 {
     adrTiket root;
@@ -45,10 +45,9 @@ void printInOrder(BST T);
 void printPreOrder(BST T);
 void printPostOrder(BST T);
 adrTiket findMin(BST T);
-adtTiket findMax(BST T);
+adrTiket findMax(BST T); 
 int hitungTinggi(BST T);
 int hitungJumlahNode(BST T);
 void createDataTiket(infotype_tiket &x);
 
-
-#endif // TIKET_BST_H_INCLUDED
+#endif // TIKETBST_H_INCLUDED

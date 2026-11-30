@@ -1,6 +1,1 @@
-#include "../../BST/header/nilaiBST.h"
-#include <cmath>
-#include <stdexcept>
-
-
-
+#include "../header/TIKET_BST.h"
