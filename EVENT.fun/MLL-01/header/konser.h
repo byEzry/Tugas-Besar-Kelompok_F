@@ -33,7 +33,7 @@ void createListKonser(ListKonser &LK);
 adrKonser alokasiKonser(infotype x);
 void dealokasiKonser(adrKonser &p);
 adrKonser findKonserById(ListKonser LK, string idKonser);
-void insetrtfirst(ListKonser &LK, adrKonser p);
+void insertfirst(ListKonser &LK, adrKonser p);
 void insertlast(ListKonser &LK, adrKonser p);
 void insertafter(ListKonser &LK, adrKonser p, adrKonser prec);
 void deletefirst(ListKonser &LK, adrKonser &p);
