@@ -33,7 +33,7 @@ void dealokasiPenampilan(adrPenampilan &p) {
 }
 
 
-adrPenampilan findPenampilan(ListPenampilan LP, int urutanTampil) {
+adrPenampilan findPenampilanByUrutan(ListPenampilan LP, int urutanTampil) {
     adrPenampilan p = LP.first;
     while (p != nullptr) {
         if (p->info.urutanTampil == urutanTampil) {

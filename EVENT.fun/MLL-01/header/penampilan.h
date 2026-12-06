@@ -33,7 +33,7 @@ void dealokasiPenampilan(adrPenampilan &p);
 adrPenampilan findPenampilanByUrutan(ListPenampilan LP, int urutanTampil);
 void insertfirst(ListPenampilan &LP, adrPenampilan p);
 void insertlast(ListPenampilan &LP, adrPenampilan p);
-void inserafter(ListPenampilan &LP, adrPenampilan p, adrPenampilan prec);
+void insertafter(ListPenampilan &LP, adrPenampilan p, adrPenampilan prec);
 void deletefirst(ListPenampilan &LP, adrPenampilan &p);
 void deletelast(ListPenampilan &LP, adrPenampilan &p);
 void deleteafter(ListPenampilan &LP, adrPenampilan &p, adrPenampilan prec);

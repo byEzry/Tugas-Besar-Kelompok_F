@@ -14,8 +14,8 @@ struct PenjualanTiket
     string statusPembayaran;
 };
 
-typedef PenjualanTiket infotype_tiket; // variabel alias untuk info
-typedef struct nodeTiket *adrTiket;    // variabel alias untuk pointer
+typedef PenjualanTiket infotype_tiket; 
+typedef struct nodeTiket *adrTiket;    
 
 
 struct nodeTiket

@@ -83,28 +83,28 @@ void dummyPenampilan(ListKonser &LK, ListArtis &LA) {
     appendPenampilan(LK, LA, "K008", "A003", 2, 100000000);
 }
 
-// void dummyPenjualan(BST &T) {
-//     PenjualanTiket data[16] = {
-//         makePenjualan("Andi Saputra", "K001", 5, 250000, "Lunas"),
-//         makePenjualan("Budi Santoso", "K002", 2, 150000, "Lunas"),
-//         makePenjualan("Citra Lestari", "K001", 8, 250000, "Lunas"),
-//         makePenjualan("Dinda Putri", "K005", 1, 120000, "Pending"),
-//         makePenjualan("Eko Pratama", "K003", 4, 350000, "Lunas"),
-//         makePenjualan("Andi Saputra", "K004", 6, 200000, "Lunas"),
-//         makePenjualan("Fajar Nugroho", "K003", 10, 350000, "Lunas"),
-//         makePenjualan("Gita Permata", "K002", 3, 150000, "Pending"),
-//         makePenjualan("Budi Santoso", "K004", 7, 200000, "Lunas"),
-//         makePenjualan("Hana Wijaya", "K001", 9, 250000, "Lunas"),
-//         makePenjualan("Irfan Hakim", "K006", 12, 275000, "Lunas"),
-//         makePenjualan("Jessica Mila", "K007", 3, 180000, "Lunas"),
-//         makePenjualan("Kevin Sanjaya", "K008", 6, 400000, "Pending"),
-//         makePenjualan("Lestari Ayu", "K006", 2, 275000, "Lunas"),
-//         makePenjualan("Muhammad Rizky", "K008", 15, 400000, "Lunas"),
-//         makePenjualan("Nadia Safira", "K007", 4, 180000, "Lunas")
-//     };
-//     for (int i = 0; i < 16; i++) {
-//         adrTiket node = alokasiTiket(data[i]);
-//         insertBST(T, node);
-//     }
-// }
+void dummyPenjualan(BST &T) {
+    PenjualanTiket data[16] = {
+        makePenjualan("Andi Saputra", "K001", 5, 250000, "Lunas"),
+        makePenjualan("Budi Santoso", "K002", 2, 150000, "Lunas"),
+        makePenjualan("Citra Lestari", "K001", 8, 250000, "Lunas"),
+        makePenjualan("Dinda Putri", "K005", 1, 120000, "Pending"),
+        makePenjualan("Eko Pratama", "K003", 4, 350000, "Lunas"),
+        makePenjualan("Andi Saputra", "K004", 6, 200000, "Lunas"),
+        makePenjualan("Fajar Nugroho", "K003", 10, 350000, "Lunas"),
+        makePenjualan("Gita Permata", "K002", 3, 150000, "Pending"),
+        makePenjualan("Budi Santoso", "K004", 7, 200000, "Lunas"),
+        makePenjualan("Hana Wijaya", "K001", 9, 250000, "Lunas"),
+        makePenjualan("Irfan Hakim", "K006", 12, 275000, "Lunas"),
+        makePenjualan("Jessica Mila", "K007", 3, 180000, "Lunas"),
+        makePenjualan("Kevin Sanjaya", "K008", 6, 400000, "Pending"),
+        makePenjualan("Lestari Ayu", "K006", 2, 275000, "Lunas"),
+        makePenjualan("Muhammad Rizky", "K008", 15, 400000, "Lunas"),
+        makePenjualan("Nadia Safira", "K007", 4, 180000, "Lunas")
+    };
+    for (int i = 0; i < 16; i++) {
+        adrTiket node = alokasiTiket(data[i]);
+        insertBST(T, node);
+    }
+}
 

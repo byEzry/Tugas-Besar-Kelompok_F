@@ -1,39 +1,18 @@
+
+
 #ifndef INTERFACE_H_INCLUDED
 #define INTERFACE_H_INCLUDED
 #include "MLL-01/header/penampilan.h"
 #include "MLL-01/header/konser.h"
-#include "BST/header/nilaiBST.h"
+#include "BST/header/TIKET_BST.h"
 
-void menu(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu utama ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturUmum(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur umum ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturUmumKRS(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu KRS ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturUmumMahasiswa(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu mahasiswa ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturUmumMatakuliah(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu mata kuliah ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturUmumNilai(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu nilai ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturKhusus(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur khusus ditampilkan dan pilihan pengguna diproses */
-
-void menuFiturBonus(ListMahasiswa &LM, ListMatakuliah &LMK, BST &T);
-/* I.S. list mahasiswa, list mata kuliah, dan BST terdefinisi
-   F.S. menu fitur bonus ditampilkan dan pilihan pengguna diproses */
+void menu(ListKonser &LK, ListArtis &LA, BST &T);
+void menuFiturUmum(ListKonser &LK, ListArtis &LA, BST &T);
+void menuFiturUmumPenampilan(ListKonser &LK, ListArtis &LA, BST &T);
+void menuFiturUmumKonser(ListKonser &LK, ListArtis &LA, BST &T);
+void menuFiturUmumArtis(ListKonser &LK, ListArtis &LA, BST &T);
+void menuFiturUmumPenjualan(ListKonser &LK, ListArtis &LA, BST &T);
+void menuFiturKhusus(ListKonser &LK, ListArtis &LA, BST &T);
+void menuFiturBonus(ListKonser &LK, ListArtis &LA, BST &T);
 
 #endif // INTERFACE_H_INCLUDED
